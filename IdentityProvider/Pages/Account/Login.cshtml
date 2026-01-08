@@ -1,0 +1,92 @@
+@page
+@model LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="idp-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+            </div>
+            <h1>Sign In</h1>
+            <p>Enter your credentials to continue</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="error-alert">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>@Model.ErrorMessage</span>
+            </div>
+        }
+
+        <form method="post" class="login-form">
+            <input type="hidden" asp-for="ReturnUrl" />
+            
+            <div class="form-group">
+                <label asp-for="Input.Username">Username</label>
+                <input asp-for="Input.Username" 
+                       type="text" 
+                       class="form-control" 
+                       placeholder="alice or bob"
+                       autocomplete="username"
+                       required />
+                <span asp-validation-for="Input.Username" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Input.Password">Password</label>
+                <input asp-for="Input.Password" 
+                       type="password" 
+                       class="form-control" 
+                       placeholder="Enter password"
+                       autocomplete="current-password"
+                       required />
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+
+            <div class="form-check">
+                <input asp-for="Input.RememberLogin" 
+                       type="checkbox" 
+                       class="form-check-input" 
+                       id="rememberLogin" />
+                <label class="form-check-label" for="rememberLogin">
+                    Remember me
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+                Sign In
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <div class="test-users">
+                <strong>Test Users:</strong>
+                <div class="test-user-grid">
+                    <div class="test-user-item">
+                        <span class="username">alice</span>
+                        <span class="password">alice</span>
+                    </div>
+                    <div class="test-user-item">
+                        <span class="username">bob</span>
+                        <span class="password">bob</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

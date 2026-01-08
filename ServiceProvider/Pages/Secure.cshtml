@@ -1,0 +1,48 @@
+@page
+@model SecureModel
+@{
+    ViewData["Title"] = "Secure Page";
+}
+
+<div class="hero">
+    <h1>🔒 Secure Page</h1>
+    <p class="subtitle">This page requires authentication</p>
+</div>
+
+<div class="secure-content">
+    <div class="success-message">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <h2>Access Granted!</h2>
+        <p>You have successfully authenticated and can access this protected resource.</p>
+    </div>
+    
+    <div class="user-info">
+        <h3>User Information</h3>
+        <table>
+            <tr>
+                <td><strong>Name:</strong></td>
+                <td>@User.Identity?.Name</td>
+            </tr>
+            <tr>
+                <td><strong>Authentication Type:</strong></td>
+                <td>@User.Identity?.AuthenticationType</td>
+            </tr>
+            <tr>
+                <td><strong>Is Authenticated:</strong></td>
+                <td>@User.Identity?.IsAuthenticated</td>
+            </tr>
+            <tr>
+                <td><strong>Total Claims:</strong></td>
+                <td>@User.Claims.Count()</td>
+            </tr>
+        </table>
+    </div>
+    
+    <div class="actions">
+        <a href="/Claims" class="btn btn-primary">View All Claims</a>
+        <a href="/" class="btn btn-secondary">Back to Home</a>
+    </div>
+</div>

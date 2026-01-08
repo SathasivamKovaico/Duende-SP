@@ -1,0 +1,66 @@
+@page
+@model ClaimsModel
+@{
+    ViewData["Title"] = "Claims";
+}
+
+<div class="hero">
+    <h1>👤 User Claims</h1>
+    <p class="subtitle">Claims received from the Identity Provider</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="claims-container">
+        <div class="claims-header">
+            <h3>Total Claims: @User.Claims.Count()</h3>
+        </div>
+        
+        <div class="claims-table-wrapper">
+            <table class="claims-table">
+                <thead>
+                    <tr>
+                        <th>Claim Type</th>
+                        <th>Claim Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var claim in User.Claims.OrderBy(c => c.Type))
+                    {
+                        <tr>
+                            <td class="claim-type">@claim.Type</td>
+                            <td class="claim-value">@claim.Value</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        
+        @if (Model.AccessToken != null)
+        {
+            <div class="token-section">
+                <h3>Access Token</h3>
+                <div class="token-box">
+                    <code>@Model.AccessToken</code>
+                </div>
+            </div>
+        }
+        
+        @if (Model.IdToken != null)
+        {
+            <div class="token-section">
+                <h3>ID Token</h3>
+                <div class="token-box">
+                    <code>@Model.IdToken</code>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="info-box">
+        <p>You need to be authenticated to view claims.</p>
+        <a href="/Login" class="btn btn-primary">Login</a>
+    </div>
+}

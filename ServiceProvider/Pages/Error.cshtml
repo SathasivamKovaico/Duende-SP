@@ -1,0 +1,27 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="hero">
+    <h1>❌ Error</h1>
+    <p class="subtitle">An error occurred while processing your request</p>
+</div>
+
+<div class="error-container">
+    @if (Model.ShowRequestId)
+    {
+        <p>
+            <strong>Request ID:</strong> <code>@Model.RequestId</code>
+        </p>
+    }
+
+    <div class="error-message">
+        <p>Please try again or contact support if the problem persists.</p>
+    </div>
+    
+    <div class="actions">
+        <a href="/" class="btn btn-primary">Return Home</a>
+    </div>
+</div>

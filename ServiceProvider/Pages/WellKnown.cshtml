@@ -1,0 +1,47 @@
+@page
+@model WellKnownModel
+@{
+    ViewData["Title"] = "Well-Known Configuration";
+}
+
+<div class="hero">
+    <h1>🔍 OpenID Connect Discovery</h1>
+    <p class="subtitle">Well-Known Configuration Endpoint</p>
+</div>
+
+<div class="config-container">
+    <div class="config-info">
+        <h3>Discovery Document URL</h3>
+        <p><code>@Model.Authority/.well-known/openid-configuration</code></p>
+        
+        <div class="config-details">
+            <h4>Authority</h4>
+            <p>@Model.Authority</p>
+            
+            <h4>Client ID</h4>
+            <p>@Model.ClientId</p>
+            
+            <h4>Response Type</h4>
+            <p>@Model.ResponseType</p>
+            
+            <h4>Scopes</h4>
+            <p>@Model.Scopes</p>
+        </div>
+    </div>
+    
+    @if (Model.DiscoveryDocument != null)
+    {
+        <div class="discovery-document">
+            <h3>Discovery Document</h3>
+            <pre><code>@Model.DiscoveryDocument</code></pre>
+        </div>
+    }
+    else if (Model.ErrorMessage != null)
+    {
+        <div class="error-message">
+            <h3>Error Loading Discovery Document</h3>
+            <p>@Model.ErrorMessage</p>
+            <p class="hint">Make sure the Identity Provider is running on <code>@Model.Authority</code></p>
+        </div>
+    }
+</div>

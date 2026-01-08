@@ -1,0 +1,107 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <div class="idp-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+    </div>
+    <h1>Duende IdentityServer</h1>
+    <p class="subtitle">OpenID Connect and OAuth 2.0 Framework</p>
+    
+    <div class="status-badge">
+        <span class="status-dot"></span>
+        <span>Identity Provider Running</span>
+    </div>
+</div>
+
+<div class="info-section">
+    <div class="info-card">
+        <h3>🔐 Server Status</h3>
+        <div class="info-details">
+            <div class="info-row">
+                <span class="label">Authority:</span>
+                <span class="value">https://localhost:5001</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Discovery Document:</span>
+                <span class="value"><a href="/.well-known/openid-configuration" target="_blank">View Configuration</a></span>
+            </div>
+            <div class="info-row">
+                <span class="label">Test Users:</span>
+                <span class="value">2 users configured</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-card">
+        <h3>👥 Test Credentials</h3>
+        <div class="credentials">
+            <div class="credential-item">
+                <div class="credential-user">
+                    <strong>Alice Smith</strong>
+                    <span class="credential-detail">alice@example.com</span>
+                </div>
+                <div class="credential-login">
+                    <code>Username: alice</code>
+                    <code>Password: alice</code>
+                </div>
+            </div>
+            <div class="credential-item">
+                <div class="credential-user">
+                    <strong>Bob Johnson</strong>
+                    <span class="credential-detail">bob@example.com</span>
+                </div>
+                <div class="credential-login">
+                    <code>Username: bob</code>
+                    <code>Password: bob</code>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="info-card">
+        <h3>🔗 Configured Clients</h3>
+        <div class="client-list">
+            <div class="client-item">
+                <div class="client-header">
+                    <strong>Service Provider</strong>
+                    <span class="badge">Code Flow</span>
+                </div>
+                <div class="client-details">
+                    <div class="detail-row">
+                        <span class="detail-label">Client ID:</span>
+                        <code>serviceprovider</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Redirect URI:</span>
+                        <code>https://localhost:5002/signin-oidc</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="detail-label">Scopes:</span>
+                        <code>openid, profile, email, api1</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="actions">
+    <a href="/.well-known/openid-configuration" class="btn btn-primary" target="_blank">
+        View Discovery Document
+    </a>
+    <a href="https://localhost:5002" class="btn btn-secondary" target="_blank">
+        Open Service Provider
+    </a>
+</div>
+
+<div class="footer-note">
+    <p>This is a development Identity Provider with hardcoded configuration.</p>
+    <p>Not intended for production use.</p>
+</div>

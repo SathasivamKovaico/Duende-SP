@@ -1,0 +1,67 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero">
+    <h1>Welcome to Service Provider</h1>
+    <p class="subtitle">A demonstration of OpenID Connect authentication with Duende IdentityServer</p>
+    
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="auth-status authenticated">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>You are authenticated as <strong>@User.Identity.Name</strong></span>
+        </div>
+    }
+    else
+    {
+        <div class="auth-status not-authenticated">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+            <span>You are not authenticated</span>
+        </div>
+    }
+</div>
+
+<div class="cards">
+    <div class="card">
+        <h3>� Token Flow</h3>
+        <p>See the complete Authorization Code flow step-by-step</p>
+        <a href="/TokenFlow" class="btn btn-primary">View Token Flow</a>
+    </div>
+    
+    <div class="card">
+        <h3>�🔐 Secure Page</h3>
+        <p>Access a protected page that requires authentication</p>
+        <a href="/Secure" class="btn btn-primary">Go to Secure Page</a>
+    </div>
+    
+    <div class="card">
+        <h3>👤 View Claims</h3>
+        <p>See all the claims received from the Identity Provider</p>
+        <a href="/Claims" class="btn btn-primary">View Claims</a>
+    </div>
+    
+    <div class="card">
+        <h3>🔍 Well-Known Config</h3>
+        <p>Check the OpenID Connect discovery document</p>
+        <a href="/WellKnown" class="btn btn-primary">View Configuration</a>
+    </div>
+</div>
+
+@if (User.Identity?.IsAuthenticated != true)
+{
+    <div class="info-box">
+        <h3>Getting Started</h3>
+        <p>Click the "Login" button in the navigation bar to authenticate with Duende IdentityServer.</p>
+        <p><strong>Note:</strong> Make sure the Identity Provider is running on <code>https://localhost:5001</code></p>
+    </div>
+}

@@ -1,0 +1,266 @@
+@page
+@model TokenFlowModel
+@{
+    ViewData["Title"] = "Token Exchange Flow";
+}
+
+<div class="hero">
+    <h1>🔄 Authorization Code Flow</h1>
+    <p class="subtitle">Understanding the token exchange process</p>
+</div>
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+    <div class="flow-container">
+        <div class="flow-step completed">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>User Initiates Login</h3>
+                <p>User clicks "Login" button</p>
+                <div class="step-details">
+                    <code>GET /Login</code>
+                    <span class="arrow">→</span>
+                    <code>Challenge("oidc")</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>Redirect to Authorization Endpoint</h3>
+                <p>SP redirects user to IDP with authorization request</p>
+                <div class="step-details">
+                    <div class="detail-row">
+                        <span class="label">Endpoint:</span>
+                        <code>@Model.AuthorityUrl/connect/authorize</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Response Type:</span>
+                        <code>code</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Client ID:</span>
+                        <code>@Model.ClientId</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Redirect URI:</span>
+                        <code>@Model.RedirectUri</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Scope:</span>
+                        <code>@Model.Scopes</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">PKCE:</span>
+                        <code>code_challenge + code_challenge_method (S256)</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>User Authenticates at IDP</h3>
+                <p>User enters credentials at Identity Provider</p>
+                <div class="step-details">
+                    <div class="detail-row">
+                        <span class="label">IDP:</span>
+                        <code>@Model.AuthorityUrl</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">User:</span>
+                        <code>@User.Identity.Name</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>Authorization Code Returned</h3>
+                <p>IDP redirects back to SP with authorization code</p>
+                <div class="step-details">
+                    <code>GET @Model.RedirectUri?code=[authorization_code]</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">5</div>
+            <div class="step-content">
+                <h3>Token Exchange (Back-Channel)</h3>
+                <p>SP exchanges authorization code for tokens</p>
+                <div class="step-details">
+                    <div class="detail-row">
+                        <span class="label">Endpoint:</span>
+                        <code>@Model.AuthorityUrl/connect/token</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Grant Type:</span>
+                        <code>authorization_code</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Authentication Method:</span>
+                        <code>@Model.AuthenticationMethod</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Code:</span>
+                        <code>[authorization_code from step 4]</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Client ID:</span>
+                        <code>@Model.ClientId</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Client Secret:</span>
+                        <code>••••••</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Code Verifier:</span>
+                        <code>[PKCE verifier]</code>
+                    </div>
+                    @if (Model.AuthenticationMethod == "client_secret_basic")
+                    {
+                        <div class="auth-method-info">
+                            <strong>Method:</strong> Credentials sent in Authorization header (HTTP Basic)
+                        </div>
+                    }
+                    else if (Model.AuthenticationMethod == "client_secret_post")
+                    {
+                        <div class="auth-method-info">
+                            <strong>Method:</strong> Credentials sent in POST body
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">6</div>
+            <div class="step-content">
+                <h3>Tokens Received</h3>
+                <p>IDP returns access token, ID token, and optionally refresh token</p>
+                <div class="step-details">
+                    @if (Model.AccessToken != null)
+                    {
+                        <div class="token-info success">
+                            <strong>✓ Access Token</strong>
+                            <span>@Model.AccessToken.Length characters</span>
+                        </div>
+                    }
+                    @if (Model.IdToken != null)
+                    {
+                        <div class="token-info success">
+                            <strong>✓ ID Token</strong>
+                            <span>@Model.IdToken.Length characters</span>
+                        </div>
+                    }
+                    @if (Model.RefreshToken != null)
+                    {
+                        <div class="token-info success">
+                            <strong>✓ Refresh Token</strong>
+                            <span>@Model.RefreshToken.Length characters</span>
+                        </div>
+                    }
+                    @if (Model.TokenType != null)
+                    {
+                        <div class="detail-row">
+                            <span class="label">Token Type:</span>
+                            <code>@Model.TokenType</code>
+                        </div>
+                    }
+                    @if (Model.ExpiresAt != null)
+                    {
+                        <div class="detail-row">
+                            <span class="label">Expires At:</span>
+                            <code>@Model.ExpiresAt</code>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">7</div>
+            <div class="step-content">
+                <h3>User Information Retrieved</h3>
+                <p>SP calls UserInfo endpoint with access token</p>
+                <div class="step-details">
+                    <div class="detail-row">
+                        <span class="label">Endpoint:</span>
+                        <code>@Model.AuthorityUrl/connect/userinfo</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Method:</span>
+                        <code>GET with Bearer token</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Claims Retrieved:</span>
+                        <code>@User.Claims.Count() claims</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flow-step completed">
+            <div class="step-number">8</div>
+            <div class="step-content">
+                <h3>Session Established</h3>
+                <p>SP creates authentication cookie</p>
+                <div class="step-details">
+                    <div class="detail-row">
+                        <span class="label">Cookie Name:</span>
+                        <code>ServiceProvider.Cookie</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">User:</span>
+                        <code>@User.Identity.Name</code>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Authenticated:</span>
+                        <code>✓ Yes</code>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="info-box">
+        <h3>📊 Token Details</h3>
+        <p>View the actual tokens and claims received during authentication</p>
+        <a href="/Claims" class="btn btn-primary">View Claims & Tokens</a>
+    </div>
+}
+else
+{
+    <div class="info-box">
+        <h3>🔐 Not Authenticated</h3>
+        <p>You need to log in to see the complete authorization code flow.</p>
+        <a href="/Login" class="btn btn-primary">Login to See Flow</a>
+    </div>
+    
+    <div class="flow-explanation">
+        <h3>How Authorization Code Flow Works</h3>
+        <ol>
+            <li><strong>User Initiates Login:</strong> User clicks login button on Service Provider</li>
+            <li><strong>Redirect to IDP:</strong> SP redirects user to Identity Provider's authorization endpoint</li>
+            <li><strong>User Authenticates:</strong> User enters credentials at IDP</li>
+            <li><strong>Authorization Code:</strong> IDP redirects back with authorization code</li>
+            <li><strong>Token Exchange:</strong> SP exchanges code for tokens (back-channel, secure)</li>
+            <li><strong>Tokens Received:</strong> SP receives access token, ID token</li>
+            <li><strong>UserInfo Call:</strong> SP optionally calls UserInfo endpoint for additional claims</li>
+            <li><strong>Session Created:</strong> SP creates local session with authentication cookie</li>
+        </ol>
+        
+        <h4>Why Authorization Code Flow?</h4>
+        <ul>
+            <li><strong>Security:</strong> Tokens never exposed in browser URL</li>
+            <li><strong>Client Secret:</strong> Used in back-channel for extra security</li>
+            <li><strong>PKCE:</strong> Protects against authorization code interception</li>
+            <li><strong>Best Practice:</strong> Recommended for web applications</li>
+        </ul>
+    </div>
+}
